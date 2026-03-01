@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-export function getImagesByQuery(query, page) {
+export async function getImagesByQuery(query, page) {
   const apikey = '54827848-4d245c6c3f15ee40bb4986a25';
 
-  return axios
+  const response = await axios
     .get('https://pixabay.com/api/', {
       params: {
         key: apikey,
@@ -15,7 +15,7 @@ export function getImagesByQuery(query, page) {
         per_page: 15,
       },
     })
-    .then(response => {
+    
       return response.data;
-    });
+    
 }

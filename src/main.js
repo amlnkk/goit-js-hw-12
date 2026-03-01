@@ -74,7 +74,8 @@ form.addEventListener('submit', async e => {
 });
 
 loadMoreBtn.addEventListener('click', async () => {
-  page += 1;
+    page += 1;
+    hideLoadMoreButton();
   showLoader();
 
   try {
@@ -98,7 +99,9 @@ loadMoreBtn.addEventListener('click', async () => {
         message: "We're sorry, but you've reached the end of search results.",
         position: 'topRight',
       });
-    } 
+    } else {
+        showLoadMoreButton();
+    }
     } catch (error) {
     iziToast.error({
       message: 'Something went wrong. Please try again later.',
